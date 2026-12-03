@@ -12,7 +12,7 @@ downloads <repo>-<version>-linux-x86_64.pkg.tar.zst and its .sig, and accepts it
 - it depends on nothing outside `allowed_depends` (no toolkit runtime Dot does not ship);
 - it carries an AppStream metainfo file and a 128x128 PNG icon for the store.
 
-Writes to --out: the packages and their signatures, the repository database (dot-apps.db,
+Writes to --out: the packages (signatures checked, not republished), the repository database (dot-apps.db,
 dot-apps.files, made by repo-add), dot-apps-appstream.tar.gz (an AppStream collection with the
 same layout as Arch's: xml/dot-apps.xml.gz and icons/dot-apps/128x128/<package>.png, read by
 the store's catalogue builder) and manifest.json (what was taken, from where, signed by whom).
@@ -248,9 +248,12 @@ def build(root, out, downloads, sources):
             return problems
 
         os.makedirs(out, exist_ok=True)
+        # Only the packages: the developer's signatures were checked above, and a .sig next to a
+        # package would make repo-add embed it, so pacman on Dot would ask for a key its keyring
+        # does not hold. Until a dot-apps keyring package exists, pacman checks the database's
+        # SHA-256 (as for Dot's nightly repository).
         for entry in taken:
-            for name in (entry["file"], entry["file"] + ".sig"):
-                shutil.copyfile(os.path.join(downloads, name), os.path.join(out, name))
+            shutil.copyfile(os.path.join(downloads, entry["file"]), os.path.join(out, entry["file"]))
         subprocess.run(["repo-add", "--quiet", os.path.join(out, f"{REPO}.db.tar.gz")]
                        + [os.path.join(out, e["file"]) for e in taken], check=True)
         # GitHub release assets cannot be symlinks: the plain names are copies.

@@ -48,7 +48,7 @@ jobs:
             --notes "The dot-apps pacman repository of the Dot Store: developers' own signed Arch packages, checked by the Update workflow. Server = https://github.com/dot-linux-apps/packages/releases/download/dot-apps"
           have=$(gh release view dot-apps --json assets --jq '.assets[].name')
           new=()
-          for f in out/*.pkg.tar.zst out/*.pkg.tar.zst.sig; do
+          for f in out/*.pkg.tar.zst; do
             grep -qxF "$(basename "$f")" <<<"$have" || new+=("$f")
           done
           if [ ${#new[@]} -gt 0 ]; then gh release upload dot-apps "${new[@]}"; fi

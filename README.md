@@ -11,6 +11,10 @@ Arch package from its GitHub release, accepted only when
   application brings no toolkit runtime (no GTK, Qt WebEngine, Electron, Java or Python);
 - it carries AppStream metadata and a 128 x 128 icon for the store.
 
+The signatures are checked here, in CI; the repository publishes the packages and a database
+with their SHA-256, as Dot's own nightly repository does. Checking the developer's signature on
+the user's machine as well needs a `dot-apps` keyring package (not made yet).
+
 Today: the 16 Craft Apps of [ArtCraft](https://getartcraft.com/apps) (MIT OR Apache-2.0).
 
 ```
