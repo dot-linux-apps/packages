@@ -1,0 +1,104 @@
+# The applications Dot takes from their own developers into the `dot-apps` pacman repository,
+# because Arch does not package them. Each one is the developer's own Arch package, taken from
+# its GitHub release, checked against the developer's signing key and against the rule that a
+# store application brings no toolkit runtime Dot does not ship (see `allowed_depends`).
+
+# Dependencies a package of this repository may have. Everything here is already on Dot; a
+# package asking for anything else (GTK, Qt WebEngine, Electron, Java, Python...) is refused.
+# Kept to what the packages use today (all on Dot); widen it only on purpose.
+allowed_depends = [
+  "glibc", "gcc-libs", "hicolor-icon-theme", "libxkbcommon", "libxkbcommon-x11",
+  "vulkan-icd-loader",
+]
+
+[[key]]
+id = "artcraft"
+file = "keys/artcraft.asc"
+# The primary key, as gpg's VALIDSIG reports it; packages are signed by its subkey
+# 568DC1F68F8FAECC797F3C7B006DAF6BB0EF334E. Same pin as storytold/craft-launcher
+# (crates/native/src/nightly_trust.rs).
+primary = "2B76741B414AAD6CD33E631213A005C0B9D7C3ED"
+
+# The Craft Apps of ArtCraft (https://getartcraft.com/apps), MIT OR Apache-2.0, pure Rust.
+# `github` is the repository whose latest release carries
+# <repo>-<version>-linux-x86_64.pkg.tar.zst and its .sig.
+
+[[package]]
+name = "ai.storyteller.anicraft"
+github = "storytold/anicraft"
+key = "artcraft"
+
+[[package]]
+name = "ai.storyteller.cadcraft"
+github = "storytold/cadcraft"
+key = "artcraft"
+
+[[package]]
+name = "ai.storyteller.deckcraft"
+github = "storytold/deckcraft"
+key = "artcraft"
+
+[[package]]
+name = "ai.storyteller.designcraft"
+github = "storytold/designcraft"
+key = "artcraft"
+
+[[package]]
+name = "ai.storyteller.effectcraft"
+github = "storytold/effectcraft"
+key = "artcraft"
+
+[[package]]
+name = "ai.storyteller.figcraft"
+github = "storytold/figcraft"
+key = "artcraft"
+
+[[package]]
+name = "ai.storyteller.filmcraft"
+github = "storytold/filmcraft"
+key = "artcraft"
+
+[[package]]
+name = "ai.storyteller.gridcraft"
+github = "storytold/gridcraft"
+key = "artcraft"
+
+[[package]]
+name = "ai.storyteller.lightcraft"
+github = "storytold/lightcraft"
+key = "artcraft"
+
+[[package]]
+name = "ai.storyteller.materialcraft"
+github = "storytold/materialcraft"
+key = "artcraft"
+
+[[package]]
+name = "ai.storyteller.pdfcraft"
+github = "storytold/pdfcraft"
+key = "artcraft"
+
+[[package]]
+name = "ai.storyteller.photocraft"
+github = "storytold/photocraft"
+key = "artcraft"
+
+[[package]]
+name = "ai.storyteller.soundcraft"
+github = "storytold/soundcraft"
+key = "artcraft"
+
+[[package]]
+name = "ai.storyteller.texturecraft"
+github = "storytold/texturecraft"
+key = "artcraft"
+
+[[package]]
+name = "ai.storyteller.vectorcraft"
+github = "storytold/vectorcraft"
+key = "artcraft"
+
+[[package]]
+name = "ai.storyteller.wordcraft"
+github = "storytold/wordcraft"
+key = "artcraft"
